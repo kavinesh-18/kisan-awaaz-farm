@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7ee">
+  <meta name="description" content="Kisan Awaaz is a voice-first farming information prototype with English and Tamil support.">
+  <title>Kisan Awaaz — Your farming companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="Kisan Awaaz home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 42 42" fill="none"><path d="M21 34V19m0 7c-8 0-13-5-13-13 8 0 13 5 13 13Zm0-5c0-8 5-13 13-13 0 8-5 13-13 13Z" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 34h16" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-copy"><strong>Kisan Awaaz</strong><small>FARMING, IN YOUR VOICE</small></span>
+      </a>
+
+      <div class="nav-label" data-en="MENU" data-ta="பட்டியல்">MENU</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#home" aria-label="Home" data-aria-en="Home" data-aria-ta="முகப்பு">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/></svg>
+          <span data-en="Home" data-ta="முகப்பு">Home</span>
+        </a>
+        <a class="nav-link" href="#voice" aria-label="Voice assistant" data-aria-en="Voice assistant" data-aria-ta="குரல் உதவியாளர்">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v3m-4 0h8"/></svg>
+          <span data-en="Voice assistant" data-ta="குரல் உதவியாளர்">Voice assistant</span>
+        </a>
+        <a class="nav-link" href="#guidance" aria-label="Crop guidance" data-aria-en="Crop guidance" data-aria-ta="பயிர் வழிகாட்டி">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4-2-7-5-7-10a7 7 0 0 1 14 0c0 5-3 8-7 10Z"/><path d="M12 21v-9m0 3c-3 0-5-2-5-5 3 0 5 2 5 5Zm0-3c0-3 2-5 5-5 0 3-2 5-5 5Z"/></svg>
+          <span data-en="Crop guidance" data-ta="பயிர் வழிகாட்டி">Crop guidance</span>
+        </a>
+        <a class="nav-link" href="#weather" aria-label="Weather" data-aria-en="Weather" data-aria-ta="வானிலை">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7Z"/><path d="m9 21 1-2m4 2 1-2"/></svg>
+          <span data-en="Weather" data-ta="வானிலை">Weather</span>
+        </a>
+        <a class="nav-link" href="#crop-help" aria-label="Crop problem help" data-aria-en="Crop problem help" data-aria-ta="பயிர் பிரச்சனை உதவி">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="M9 12h6m-3-3v6"/></svg>
+          <span data-en="Crop problem help" data-ta="பயிர் பிரச்சனை உதவி">Crop problem help</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <span class="help-plant" aria-hidden="true">🌱</span>
+          <strong data-en="Growing together" data-ta="ஒன்றாக வளர்வோம்">Growing together</strong>
+          <p data-en="A little guidance can go a long way." data-ta="சிறிய வழிகாட்டுதலும் பெரிய மாற்றம் தரும்.">A little guidance can go a long way.</p>
+        </div>
+        <div class="sidebar-foot"><span class="status-dot"></span><span data-en="Prototype · No live AI" data-ta="முன்மாதிரி · நேரடி AI இல்லை">Prototype · No live AI</span></div>
+      </div>
+    </aside>
+    <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation" data-aria-en="Close navigation" data-aria-ta="வழிசெலுத்தலை மூடவும்" hidden></button>
+
+    <main class="main-content" id="home">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="menuToggle" type="button" aria-label="Open navigation" data-aria-en="Open navigation" data-aria-ta="வழிசெலுத்தலைத் திறக்கவும்" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="breadcrumb"><span data-en="Your farm" data-ta="உங்கள் பண்ணை">Your farm</span><span class="crumb-dot">/</span><strong data-en="Dashboard" data-ta="முகப்புப் பலகை">Dashboard</strong></div>
+        <div class="topbar-actions">
+          <span class="today-chip"><span class="sun-mini">☀</span><span data-en="A brighter day starts here" data-ta="இனிய நாள் இங்கே தொடங்குகிறது">A brighter day starts here</span></span>
+          <label class="language-switch">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18m-9-9a15 15 0 0 1 0 18m0-18a15 15 0 0 0 0 18"/></svg>
+            <select id="languageSelect" aria-label="Choose language">
+              <option value="en" selected>English</option>
+              <option value="ta">தமிழ்</option>
+            </select>
+            <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+          </label>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section class="welcome-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span><span data-en="YOUR FARMING COMPANION" data-ta="உங்கள் விவசாயத் துணை">YOUR FARMING COMPANION</span></p>
+            <h1 data-en="Welcome to Kisan Awaaz." data-ta="கிசான் ஆவாஸுக்கு வரவேற்கிறோம்.">Welcome to Kisan Awaaz.</h1>
+            <p class="welcome-subtitle" data-en="Good morning, farmer. What would you like to know today?" data-ta="காலை வணக்கம், விவசாயி நண்பரே. இன்று என்ன தெரிந்துகொள்ள விரும்புகிறீர்கள்?">Good morning, farmer. What would you like to know today?</p>
+          </div>
+          <a class="date-pill" href="#weather"><span class="calendar-icon">▦</span><span id="currentDate">Today</span></a>
+        </section>
+
+        <section class="hero-card" aria-labelledby="heroTitle">
+          <div class="hero-text">
+            <span class="hero-kicker" data-en="A BETTER HARVEST STARTS WITH A QUESTION" data-ta="ஒரு கேள்வியில் சிறந்த அறுவடை தொடங்குகிறது">A BETTER HARVEST STARTS WITH A QUESTION</span>
+            <h2 id="heroTitle" data-en="Your farm. Your language. Your Awaaz." data-ta="உங்கள் பண்ணை. உங்கள் மொழி. உங்கள் ஆவாஸ்.">Your farm. Your language.<br>Your Awaaz.</h2>
+            <p data-en="Ask about your crops, weather or the little things that make a big difference." data-ta="பயிர்கள், வானிலை அல்லது பெரிய மாற்றத்தை ஏற்படுத்தும் சிறிய விஷயங்களைப் பற்றி கேளுங்கள்.">Ask about your crops, weather or the little things that make a big difference.</p>
+            <a class="hero-cta" href="#voice"><span data-en="Talk to your assistant" data-ta="உதவியாளரிடம் பேசுங்கள்">Talk to your assistant</span><span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-sun"></div><div class="art-cloud cloud-one"></div><div class="art-cloud cloud-two"></div>
+            <div class="art-hill hill-back"></div><div class="art-hill hill-front"></div>
+            <div class="art-field-lines"></div>
+            <div class="art-leaf leaf-one">⌁</div><div class="art-leaf leaf-two">⌁</div><div class="art-leaf leaf-three">⌁</div>
+            <div class="art-caption"><span class="caption-dot"></span><span data-en="Rooted in local knowledge" data-ta="உள்ளூர் அறிவில் வேரூன்றியது">Rooted in local knowledge</span></div>
+          </div>
+          <span class="hero-grain grain-a" aria-hidden="true">✦</span><span class="hero-grain grain-b" aria-hidden="true">✦</span>
+        </section>
+
+        <section class="section-block" id="weather">
+          <div class="section-heading">
+            <div><p class="section-overline" data-en="A LOOK AT THE SKY" data-ta="வானிலை நிலவரம்">A LOOK AT THE SKY</p><h2 data-en="Weather today" data-ta="இன்றைய வானிலை">Weather today</h2></div>
+            <span class="demo-label"><span class="demo-dot"></span><span data-en="DEMO DATA · NOT LIVE" data-ta="மாதிரி தரவு · நேரடி தகவல் இல்லை">DEMO DATA · NOT LIVE</span></span>
+          </div>
+          <div class="weather-card">
+            <div class="weather-main">
+              <div class="weather-location"><span class="pin-icon">⌖</span><span data-en="Sample location · Tamil Nadu" data-ta="மாதிரி இடம் · தமிழ்நாடு">Sample location · Tamil Nadu</span></div>
+              <div class="temperature-row"><span class="weather-sun" aria-hidden="true">☀</span><strong>29°</strong><span class="degree-unit">C</span></div>
+              <p class="weather-summary" data-en="Partly sunny · Sample conditions" data-ta="ஓரளவு வெயில் · மாதிரி நிலவரம்">Partly sunny · Sample conditions</p>
+              <span class="weather-note" data-en="Illustrative only — check a local forecast before planning farm work." data-ta="விளக்கத்திற்கான மாதிரி — பண்ணை பணிகளைத் திட்டமிட உள்ளூர் வானிலை அறிக்கையைப் பாருங்கள்.">Illustrative only — check a local forecast before planning farm work.</span>
+            </div>
+            <div class="weather-metrics">
+              <div class="metric"><span class="metric-icon humidity">◌</span><div><span class="metric-label" data-en="Humidity" data-ta="ஈரப்பதம்">Humidity</span><strong>68<span>%</span></strong></div></div>
+              <div class="metric"><span class="metric-icon rain">⌁</span><div><span class="metric-label" data-en="Rainfall" data-ta="மழைப்பொழிவு">Rainfall</span><strong>2.4<span> mm</span></strong></div></div>
+              <div class="metric"><span class="metric-icon wind">↝</span><div><span class="metric-label" data-en="Wind" data-ta="காற்று">Wind</span><strong>12<span> km/h</span></strong></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="feature-card voice-card" id="voice">
+            <div class="card-heading">
+              <span class="card-icon voice-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v3m-4 0h8"/></svg></span>
+              <span class="card-tag" data-en="VOICE FIRST" data-ta="குரல் முதன்மை">VOICE FIRST</span>
+            </div>
+            <h2 data-en="Ask Kisan Awaaz" data-ta="கிசான் ஆவாஸிடம் கேளுங்கள்">Ask Kisan Awaaz</h2>
+            <p class="card-description" data-en="Ask in English or Tamil. Try “How often should I water my paddy?”" data-ta="ஆங்கிலம் அல்லது தமிழில் கேளுங்கள். “நெற்பயிருக்கு எவ்வளவு அடிக்கடி தண்ணீர் பாய்ச்ச வேண்டும்?” என முயற்சிக்கவும்.">Ask in English or Tamil. Try “How often should I water my paddy?”</p>
+            <form class="question-form" id="questionForm">
+              <label class="sr-only" for="questionInput" data-en="Type your farming question" data-ta="உங்கள் விவசாயக் கேள்வியைத் தட்டச்சு செய்யுங்கள்">Type your farming question</label>
+              <input id="questionInput" type="text" autocomplete="off" placeholder="Type a question..." data-placeholder-en="Type a question..." data-placeholder-ta="கேள்வியைத் தட்டச்சு செய்யுங்கள்..." maxlength="240">
+              <button class="send-button" type="submit" aria-label="Send question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 14-7-4 14-3-6-7-1Zm7 1 7-8"/></svg></button>
+            </form>
+            <div class="voice-controls">
+              <button class="mic-button" id="micButton" type="button" aria-label="Start voice input">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v3m-4 0h8"/></svg>
+              </button>
+              <div class="mic-copy"><strong id="micTitle" data-en="Tap to ask by voice" data-ta="குரலில் கேட்கத் தொடுங்கள்">Tap to ask by voice</strong><span id="micStatus" data-en="Your browser may ask for microphone permission." data-ta="உங்கள் உலாவி மைக்ரோஃபோன் அனுமதியைக் கேட்கலாம்.">Your browser may ask for microphone permission.</span></div>
+            </div>
+            <div class="answer-panel" id="answerPanel" aria-live="polite" hidden>
+              <div class="answer-top"><strong data-en="A helpful starting point" data-ta="உதவிகரமான தொடக்க வழிகாட்டி">A helpful starting point</strong><button class="speak-button" id="speakButton" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Zm13-1a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg><span data-en="Read aloud" data-ta="சத்தமாகப் படிக்கவும்">Read aloud</span></button></div>
+              <p id="answerText"></p>
+              <span class="answer-disclaimer" data-en="General demo guidance, not a diagnosis. Confirm advice with a local agricultural expert." data-ta="பொதுவான மாதிரி வழிகாட்டுதல் மட்டுமே; நோயறிதல் அல்ல. உள்ளூர் வேளாண் நிபுணரிடம் ஆலோசனை பெறுங்கள்.">General demo guidance, not a diagnosis. Confirm advice with a local agricultural expert.</span>
+            </div>
+            <p class="ai-disclaimer"><span aria-hidden="true">ⓘ</span><span data-en="Demo assistant · Answers are prepared examples, not live AI advice." data-ta="மாதிரி உதவியாளர் · பதில்கள் தயாரிக்கப்பட்ட எடுத்துக்காட்டுகள்; நேரடி AI ஆலோசனை அல்ல.">Demo assistant · Answers are prepared examples, not live AI advice.</span></p>
+          </article>
+
+          <article class="feature-card advisory-card" id="guidance">
+            <div class="card-heading">
+              <span class="card-icon crop-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4-2-7-5-7-10a7 7 0 0 1 14 0c0 5-3 8-7 10Z"/><path d="M12 21v-9m0 3c-3 0-5-2-5-5 3 0 5 2 5 5Zm0-3c0-3 2-5 5-5 0 3-2 5-5 5Z"/></svg></span>
+              <span class="card-tag green-tag" data-en="FIELD NOTES" data-ta="வயல் குறிப்புகள்">FIELD NOTES</span>
+            </div>
+            <h2 data-en="Crop guidance" data-ta="பயிர் வழிகாட்டி">Crop guidance</h2>
+            <p class="card-description" data-en="Choose a crop for a few general care pointers." data-ta="பொதுவான பராமரிப்பு குறிப்புகளுக்கு ஒரு பயிரைத் தேர்ந்தெடுக்கவும்.">Choose a crop for a few general care pointers.</p>
+            <div class="select-row">
+              <label><span data-en="Your crop" data-ta="உங்கள் பயிர்">Your crop</span>
+                <select id="cropSelect">
+                  <option value="rice" data-en="Rice / Paddy" data-ta="நெல்">Rice / Paddy</option>
+                  <option value="tomato" data-en="Tomato" data-ta="தக்காளி">Tomato</option>
+                  <option value="millet" data-en="Millet" data-ta="சிறுதானியம்">Millet</option>
+                  <option value="groundnut" data-en="Groundnut" data-ta="நிலக்கடலை">Groundnut</option>
+                  <option value="banana" data-en="Banana" data-ta="வாழை">Banana</option>
+                </select>
+              </label>
+              <label><span data-en="Soil type" data-ta="மண் வகை">Soil type</span>
+                <select id="soilSelect">
+                  <option value="clay" data-en="Clay / heavy" data-ta="களிமண் / கனமான மண்">Clay / heavy</option>
+                  <option value="loam" data-en="Loam / mixed" data-ta="களிமண் கலவை">Loam / mixed</option>
+                  <option value="sandy" data-en="Sandy / light" data-ta="மணல் / இலகுவான மண்">Sandy / light</option>
+                  <option value="unknown" data-en="Not sure" data-ta="தெரியவில்லை">Not sure</option>
+                </select>
+              </label>
+            </div>
+            <button class="outline-button" type="button" id="guidanceButton"><span data-en="Show crop tips" data-ta="பயிர் குறிப்புகளைக் காட்டு">Show crop tips</span><span aria-hidden="true">→</span></button>
+            <div class="guidance-result" id="guidanceResult" aria-live="polite">
+              <span class="result-placeholder" data-en="Your crop and soil tips will appear here." data-ta="உங்கள் பயிர் மற்றும் மண் குறிப்புகள் இங்கே தோன்றும்.">Your crop and soil tips will appear here.</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="problem-section" id="crop-help">
+          <div class="problem-intro">
+            <div class="problem-symbol" aria-hidden="true">✿</div>
+            <div><p class="section-overline" data-en="NOTICE SOMETHING UNUSUAL?" data-ta="வழக்கத்திற்கு மாறானதை கவனித்தீர்களா?">NOTICE SOMETHING UNUSUAL?</p><h2 data-en="Crop problem help" data-ta="பயிர் பிரச்சனை உதவி">Crop problem help</h2><p data-en="Describe what you see to get general next steps." data-ta="நீங்கள் கவனித்ததை விவரித்து பொதுவான அடுத்த படிகளைப் பெறுங்கள்.">Describe what you see to get general next steps.</p></div>
+          </div>
+          <div class="problem-content">
+            <form id="problemForm" class="problem-form">
+              <label class="sr-only" for="problemInput" data-en="Describe the crop problem" data-ta="பயிர் பிரச்சனையை விவரிக்கவும்">Describe the crop problem</label>
+              <textarea id="problemInput" rows="3" maxlength="500" placeholder="For example: yellow leaves on my tomato plants..." data-placeholder-en="For example: yellow leaves on my tomato plants..." data-placeholder-ta="எடுத்துக்காட்டு: என் தக்காளிச் செடிகளில் மஞ்சள் இலைகள்..."></textarea>
+              <div class="problem-actions">
+                <label class="upload-button" for="cropImage"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg><span data-en="Add a photo" data-ta="புகைப்படம் சேர்க்கவும்">Add a photo</span></label>
+                <input id="cropImage" type="file" accept="image/*" hidden>
+                <button class="primary-button" type="submit"><span data-en="Get general suggestions" data-ta="பொதுவான பரிந்துரைகளைப் பெறுங்கள்">Get general suggestions</span><span aria-hidden="true">→</span></button>
+              </div>
+              <div class="image-preview" id="imagePreview" hidden>
+                <img id="previewImage" alt="Selected crop photo preview">
+                <span id="imageName"></span>
+                <button type="button" class="remove-image" id="removeImage" aria-label="Remove selected image">×</button>
+              </div>
+            </form>
+            <div class="problem-note" id="problemResponse" aria-live="polite">
+              <span class="note-icon">i</span>
+              <p data-en="Photo preview is for your reference only. This prototype does not analyse images or diagnose crop diseases. For severe or spreading problems, contact your local agricultural officer or KVK." data-ta="புகைப்படம் உங்கள் பார்வைக்காக மட்டுமே. இந்த முன்மாதிரி படங்களை ஆய்வு செய்யவோ பயிர் நோய்களைக் கண்டறியவோ செய்யாது. கடுமையான அல்லது பரவும் பிரச்சனைகளுக்கு உள்ளூர் வேளாண் அலுவலர் அல்லது KVK-ஐ அணுகவும்.">Photo preview is for your reference only. This prototype does not analyse images or diagnose crop diseases. For severe or spreading problems, contact your local agricultural officer or KVK.</p>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <span><span class="footer-leaf">✳</span> <span data-en="Made with care for the people who grow our food." data-ta="நமக்காக உணவு பயிரிடும் உழவர்களுக்காக அன்புடன் உருவாக்கப்பட்டது.">Made with care for the people who grow our food.</span></span>
+          <span data-en="Kisan Awaaz · College project demo" data-ta="கிசான் ஆவாஸ் · கல்லூரி திட்ட மாதிரி">Kisan Awaaz · College project demo</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
